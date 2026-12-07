@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fragen zur Rente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ruhig, wie ein Sohn, der seiner Mutter etwas erklärt
+   IDEA: ein Formular, das sich wie ein Gespräch anfühlt: eine Frage pro Karte
+   PICTURE: die Fragekarte selbst, groß, mit dicken Antwortknöpfen
+   COLOUR and TYPE: tiefes Blau als Kopfband, Weiß, Sonnengelb für Fortschritt; Atkinson Hyperlegible
+   LAYOUT: eine Spalte, Daumenzone unten für Weiter/Zurück */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1620);--ink:light-dark(#17202b,#eef2f6);--mut:light-dark(#566270,#a8b3bf);--band:light-dark(#123a5c,#0a2740);--sun:#f5b301;--card:light-dark(#f3f6f9,#16212d);--line:light-dark(#d5dde5,#2a3847);--pick:light-dark(#123a5c,#9fd0ff);--pickink:light-dark(#ffffff,#0a1a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:14px max(5vw,16px) 16px;position:sticky;top:0;z-index:2}
+.top .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;max-width:640px;margin:0 auto}
+.top b{font-size:16px}.top span{font-size:15px;opacity:.85;white-space:nowrap}
+.bar{max-width:640px;margin:10px auto 0;height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:22px max(5vw,16px) 140px}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+.q{font-size:clamp(22px,5.6vw,27px);line-height:1.25;margin:4px 0 10px;font-weight:700;text-wrap:balance}
+.z{font-size:13px;color:var(--mut)}
+.help{color:var(--mut);font-size:16px;margin:0 0 18px;background:var(--card);border-radius:12px;padding:12px 14px}
+.opts{display:grid;gap:10px;margin:8px 0 6px}
+.opt{min-height:58px;border:2px solid var(--line);background:var(--bg);border-radius:14px;text-align:left;padding:12px 16px;cursor:pointer;font-size:19px;display:flex;align-items:center;gap:12px}
+.opt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.opt.m::before{border-radius:6px}
+.opt[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickink);font-weight:700}
+.opt[aria-pressed=true]::before{border-color:var(--pickink);background:radial-gradient(circle,var(--pickink) 42%,transparent 46%)}
+.opt.m[aria-pressed=true]::before{background:var(--pickink)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fol{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin:16px 0 4px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:17px;font-weight:700}
+input,textarea{width:100%;font-size:18px;font-weight:400;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+textarea{min-height:110px;resize:vertical}
+.mini{display:flex;flex-wrap:wrap;gap:8px}.mini .opt{min-height:48px;font-size:17px;padding:8px 14px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom))}
+.nav .row{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 18px;font-weight:700;cursor:pointer}
+.btn.go{flex:1;background:var(--band);border-color:var(--band);color:#fff;font-size:19px}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.skip{background:none;border:0;color:var(--mut);text-decoration:underline;padding:10px 0;cursor:pointer;font-size:16px}
+.kid{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:12px;margin-bottom:12px}
+.kid .h{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sum{display:grid;gap:10px;margin:18px 0}
+.sum div{background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px}
+.sum b{display:block}.sum .no{color:#b4441f}
+.stack{display:grid;gap:10px;margin-top:16px}
+.note{font-size:15px;color:var(--mut)}
+.dlg{background:var(--card);border:2px solid #b4441f;border-radius:14px;padding:14px;margin-top:12px}
+pre{white-space:pre-wrap;font-size:14px;background:var(--card);padding:12px;border-radius:12px;max-height:240px;overflow:auto}
+</style>
+<header class="top"><div class="row"><b id="sec">Papas Rentenantrag</b><span id="cnt"></span></div><div class="bar"><i id="bar"></i></div></header>
+<main id="app"><h1>Fragen für Papas Rentenantrag</h1><p>Wird geladen …</p></main>
+<nav class="nav"><div class="row" id="nav"></div></nav>
+<script>
+{
+const KEY='rente-papa-v1';
+const yn=['Ja','Nein','Weiß ich nicht'];
+const F=(id,label,type='text',extra={})=>({id,label,type,...extra});
+const S=[
+{id:'vertreter',sec:'Allgemein',z:'R0100 Ziffer 3',short:'Wer unterschreibt für Papa',q:'Wer unterschreibt den Antrag für Papa?',help:'Papa kann nicht selbst unterschreiben. Die Rentenversicherung will deshalb wissen, wer für ihn handelt.',type:'choice',opts:['Ich, mit Papas Vollmacht','Ich, als Betreuerin vom Gericht','Janni','Das ist noch nicht klar'],fol:[{w:['Ich, mit Papas Vollmacht'],f:[F('begl','Hat ein Notar oder die Betreuungsbehörde die Vollmacht beglaubigt?','choice',{opts:yn})]},{w:['Ich, als Betreuerin vom Gericht'],f:[F('az','Aktenzeichen vom Amtsgericht (steht auf dem Betreuerausweis)')]}]},
+{id:'aenderung',sec:'Allgemein',z:'R0100 Ziffer 2 und 4',short:'Etwas geändert seit Oktober',q:'Hat sich seit Oktober etwas geändert?',help:'Zum Beispiel die Adresse, das Bankkonto, die Krankenkasse oder eine Telefonnummer.',type:'choice',opts:['Ja','Nein'],fol:[{w:['Ja'],f:[F('was','Was hat sich geändert?','textarea')]}]},
+{id:'geburtsname',sec:'Allgemein',z:'R0100 Ziffer 2',short:'Früherer Nachname',q:'Hatte Papa früher einen anderen Nachnamen?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('name','Welchen Nachnamen?')]}]},
+{id:'wohn1990',sec:'Allgemein',z:'R0100 Ziffer 2',short:'Wohnort am 18.05.1990',q:'Wo hat Papa am 18. Mai 1990 gewohnt?',help:'Nur Ort und Land, zum Beispiel „Hamburg, Deutschland“.',type:'fields',f:[F('ort','Ort und Land')]},
+{id:'zuzug',sec:'Allgemein',z:'R0100 Ziffer 2',short:'Aus dem Ausland zugezogen',q:'Ist Papa irgendwann aus dem Ausland nach Deutschland gezogen?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('wann','Wann ungefähr? Monat und Jahr reicht'),F('von','Von wo? Ort und Land'),F('nach','Wohin in Deutschland? Ort')]}]},
+{id:'reha',sec:'Allgemein',z:'R0100 Ziffer 1',short:'Rente nach Reha empfohlen',q:'Hat die Rentenversicherung nach einer Reha gesagt, dass ihr Rente beantragen sollt?',type:'choice',opts:yn},
+{id:'ersteArbeit',sec:'Arbeit',z:'R0810 Ziffer 4.2',short:'Erste Arbeit',q:'Wann hat Papa zum ersten Mal gearbeitet?',help:'Auch eine Lehre zählt, auch in Griechenland. Monat und Jahr reichen.',type:'fields',f:[F('datum','Monat und Jahr, zum Beispiel 08/1987')]},
+{id:'ausbildung',sec:'Arbeit',z:'R0100 Ziffer 5.4',short:'Ausbildung / Lehre',q:'Hat Papa eine Ausbildung oder Lehre gemacht?',help:'Auch wenn er sie nicht fertig gemacht hat.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('art','Was für eine Ausbildung?'),F('zeit','Von wann bis wann?'),F('pruef','Datum der Abschlussprüfung, falls es eine gab'),F('papiere','Hast du Papiere dazu? (Lehrvertrag, Zeugnis, Gesellenbrief)','choice',{opts:['Ja, liegen vor','Gibt es nicht mehr','Suche ich noch']})]}]},
+{id:'fehlt',sec:'Arbeit',z:'R0100 Ziffer 5.1',short:'Fehlende Arbeitszeiten',q:'Fehlen Arbeitszeiten in Papas Rentenverlauf?',help:'Der Rentenverlauf ist die Liste von der Rentenversicherung mit allen Jobs. Gemeint sind zum Beispiel Minijobs, Wehrdienst oder Selbständigkeit, die dort nicht stehen. Wenn du die Liste nicht kennst: „Weiß ich nicht“.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Welche Arbeit, bei welcher Firma, von wann bis wann?','textarea')]}]},
+{id:'ausland',sec:'Arbeit',z:'R0100 Ziffer 6.1 und 6.2',short:'Im Ausland gelebt oder gearbeitet',q:'Hat Papa nach seinem 15. Geburtstag im Ausland gelebt oder gearbeitet?',help:'Zum Beispiel in Griechenland.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('land','In welchem Land?'),F('zeit','Von wann bis wann?'),F('kasse','Hat er dort gearbeitet und in die Rentenkasse eingezahlt?','choice',{opts:yn}),F('nr','Ausländische Versicherungsnummer, falls bekannt (zum Beispiel AMKA oder IKA)')]}]},
+{id:'laender',sec:'Arbeit',z:'R0100 Ziffer 6.3',short:'In Sonderländern gelebt',q:'Hat Papa jemals in einem dieser Länder gelebt?',help:'Dänemark, Niederlande, Schweden, Norwegen, Finnland, Island, Schweiz, Liechtenstein, Australien, Kanada oder Israel.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Welches Land, von wann bis wann?')]}]},
+{id:'spaet',sec:'Arbeit',z:'R0100 6.4 / 9.4, R0810 4.5',short:'Spätaussiedler / Vertriebener',q:'Ist Papa als Spätaussiedler oder Vertriebener anerkannt?',help:'Das betrifft fast nur Menschen aus Osteuropa. Bei Papa wahrscheinlich „Nein“.',type:'choice',opts:yn},
+{id:'intorg',sec:'Arbeit',z:'R0100 Ziffer 6.6',short:'Internationale Organisation',q:'Hat Papa bei einer internationalen Organisation gearbeitet, zum Beispiel bei der EU oder der UNO?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Welche Organisation, wo, von wann bis wann?')]}]},
+{id:'anrechnung',sec:'Arbeit',z:'R0100 Ziffer 7.1',short:'Krankheit / Arbeitslosigkeit fehlt',q:'Gab es Zeiten, in denen Papa lange krank oder arbeitslos war, die im Rentenverlauf fehlen?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Was und von wann bis wann?','textarea')]}]},
+{id:'ug2012',sec:'Arbeit',z:'R0100 Ziffer 5.3',short:'Übergangs-/Unterhaltsgeld vor 2012',q:'Hat Papa vor 2012 von der Arbeitsagentur Übergangsgeld, Unterhaltsgeld oder Eingliederungsgeld bekommen?',help:'Nicht gemeint ist normales Arbeitslosengeld.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Was, von wann bis wann?')]}]},
+{id:'kuenstler',sec:'Arbeit',z:'R0810 Ziffer 4.6',short:'Selbständiger Künstler / Journalist',q:'War Papa selbständig als Künstler oder Journalist tätig?',type:'choice',opts:yn},
+{id:'kinder',sec:'Kinder',z:'R0100 Ziffer 12.1, R0810 Ziffer 4.4',short:'Kinder',q:'Welche Kinder hat Papa?',help:'Bitte alle Kinder eintragen, auch erwachsene. Für jedes Kind: Name, Geburtsdatum und ob es sein eigenes Kind ist.',type:'kids'},
+{id:'erziehung',sec:'Kinder',z:'R0100 Ziffer 8.1',short:'Wer hat die Kinder erzogen',q:'Wer hat sich in den ersten 10 Jahren hauptsächlich um die Kinder gekümmert?',help:'Davon hängt ab, wem die Erziehungszeiten bei der Rente angerechnet werden.',type:'choice',opts:['Ich (Mama)','Papa','Wir beide gleich','Weiß ich nicht']},
+{id:'pflegekind',sec:'Kinder',z:'R0100 Ziffer 8.2',short:'Pflegebedürftiges Kind gepflegt',q:'Hat Papa nach 1992 ein pflegebedürftiges Kind zu Hause gepflegt?',type:'choice',opts:yn},
+{id:'beamter',sec:'Andere Renten',z:'R0100 9.1, R0810 2.3',short:'Beamter / Pension',q:'War Papa jemals Beamter, oder bekommt er eine Pension vom Staat oder von der Kirche?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Welche Stelle, seit wann?')]}]},
+{id:'rente',sec:'Andere Renten',z:'R0100 9.2, R0810 2.6 / 2.7',short:'Andere Rente',q:'Bekommt Papa schon eine andere Rente, oder hat er eine beantragt?',help:'Auch eine Rente aus Griechenland zählt.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Welche Rente, von wem?'),F('seit','Seit wann, oder beantragt am?'),F('nr','Nummer oder Aktenzeichen, falls bekannt')]}]},
+{id:'betriebsrente',sec:'Andere Renten',z:'R0810 Ziffer 2.9',short:'Betriebsrente / Zusatzrente',q:'Bekommt oder erwartet Papa eine Betriebsrente, Zusatzrente oder Geld aus einer Direktversicherung?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('stelle','Von welcher Stelle? Name und Adresse'),F('az','Aktenzeichen, falls bekannt')]}]},
+{id:'scheidung',sec:'Andere Renten',z:'R0100 Ziffer 9.3',short:'Frühere Scheidung',q:'War Papa vorher schon einmal verheiratet und ist geschieden?',type:'choice',opts:yn},
+{id:'unfall',sec:'Krankheit',z:'R0100 Ziffer 9.5',short:'Krankheit durch Unfall',q:'Kommt Papas Krankheit von einem Unfall, oder hat ein anderer Mensch sie verursacht?',help:'Zum Beispiel ein Arbeitsunfall oder ein Verkehrsunfall. Wenn die Krankheit einfach so gekommen ist: „Nein“.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('datum','Datum des Unfalls'),F('se','Wurde Schadensersatz bei einer Versicherung verlangt? Wo, mit welchem Aktenzeichen?')]}]},
+{id:'unfallAU',sec:'Krankheit',z:'R0100 Ziffer 9.6',short:'Krankgeschrieben wegen Unfall',q:'War Papa seit 1983 wegen eines Unfalls krankgeschrieben, den die Rentenversicherung noch nicht kennt?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('datum','Datum des Unfalls'),F('se','Wurde Schadensersatz verlangt? Wo, mit welchem Aktenzeichen?')]}]},
+{id:'bg',sec:'Krankheit',z:'R0100 Ziffer 10.2',short:'Berufsgenossenschaft / Unfallversicherung',q:'Bekommt Papa Geld von der Berufsgenossenschaft oder einer Unfallversicherung, oder läuft dort ein Verfahren?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Von wem, seit wann, Aktenzeichen')]}]},
+{id:'vertrag',sec:'Geld',z:'R0810 Ziffer 2.1',short:'Arbeitsvertrag besteht noch',q:'Hat Papa noch einen Arbeitsvertrag, auch wenn er nicht mehr arbeiten kann?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('als','Als was hat er gearbeitet?'),F('firma','Bei welcher Firma?')]}]},
+{id:'lohn',sec:'Geld',z:'R0100 Ziffer 9.11.1',short:'Bekommt noch Geld von der Firma',q:'Bekommt Papa noch Geld von seiner Firma?',help:'Auch Urlaubsgeld, Weihnachtsgeld oder ein Zuschuss zum Krankengeld zählt.',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Was genau und bis wann?')]}]},
+{id:'selbst',sec:'Geld',z:'R0100 9.11.2, R0810 2.2',short:'Eigene Firma / Gewerbe / Solaranlage',q:'Hat Papa eine eigene Firma, ein Gewerbe oder eine Solaranlage, mit der er Geld verdient?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Was genau?')]}]},
+{id:'krankengeld',sec:'Geld',z:'R0100 10.3 / 9.11.6',short:'Krankengeld',q:'Bekommt Papa Krankengeld von der Krankenkasse?',type:'choice',opts:['Ja, jetzt','Früher ja, jetzt nicht mehr','Nein','Weiß ich nicht'],fol:[{w:['Ja, jetzt','Früher ja, jetzt nicht mehr'],f:[F('zeit','Seit wann, oder von wann bis wann?'),F('kasse','Von welcher Krankenkasse?'),F('az','Aktenzeichen, falls bekannt'),F('auff','Hat die Krankenkasse gesagt, ihr sollt Rente beantragen?','choice',{opts:yn})]}]},
+{id:'alg',sec:'Geld',z:'R0100 10.5 / 10.5.1 / 9.11.6',short:'Arbeitslosengeld / Bürgergeld',q:'Bekommt Papa Arbeitslosengeld oder Bürgergeld?',help:'Bitte auch angeben, wenn jemand anderes in der Familie Bürgergeld bekommt.',type:'choice',opts:['Arbeitslosengeld','Bürgergeld','Früher ja, jetzt nicht mehr','Nein','Weiß ich nicht'],fol:[{w:['Arbeitslosengeld','Bürgergeld','Früher ja, jetzt nicht mehr'],f:[F('zeit','Seit wann, oder von wann bis wann?'),F('stelle','Von welcher Agentur für Arbeit oder welchem Jobcenter?'),F('nr','Kundennummer oder Aktenzeichen (steht oben auf den Briefen)'),F('auff','Hat die Agentur oder das Jobcenter gesagt, ihr sollt Rente beantragen?','choice',{opts:yn})]}]},
+{id:'uebergang',sec:'Geld',z:'R0100 Ziffer 10.4',short:'Übergangsgeld / Verletztengeld',q:'Hat Papa Übergangsgeld bekommen, zum Beispiel während einer Reha? Oder Verletztengeld?',type:'choice',opts:yn,fol:[{w:['Ja'],f:[F('was','Was, von wem, von wann bis wann, Aktenzeichen','textarea')]}]},
+{id:'sonst',sec:'Geld',z:'R0100 Ziffer 10.1 und 10.6 bis 10.13',short:'Andere Leistungen in der Familie',q:'Bekommt jemand in eurer Familie eines davon, oder hat es beantragt?',help:'Du kannst mehrere antippen.',type:'multi',opts:['Sozialhilfe oder Grundsicherung','Versorgungsrente vom Versorgungsamt','Witwenrente','Kinderzuschlag','Elterngeld','BAföG','Hilfe vom Jugendamt','Geld von der Landwirtschaftskasse','Etwas anderes','Nichts davon'],none:'Nichts davon',fol:[{w:'any',f:[F('was','Was genau, wer bekommt es, seit wann, Aktenzeichen','textarea')]}]},
+{id:'kvart',sec:'Krankenkasse',z:'R0810 Ziffer 2.5',short:'Art der Krankenversicherung',q:'Wie ist Papa krankenversichert?',type:'choice',opts:['Eigenes Mitglied bei der Continentale BKK','Über mich (Mama) familienversichert','Privat versichert','Weiß ich nicht']},
+{id:'kvverlauf',sec:'Krankenkasse',z:'R0810 Ziffer 4.3',short:'Krankenversicherung seit 1996',q:'War Papa seit 1996 immer gesetzlich krankenversichert?',help:'Am einfachsten: Ruf die Continentale BKK an und bitte um eine Bescheinigung über Papas Versicherungszeiten seit 1996. Die Kasse hat das gespeichert.',type:'choice',opts:['Ja, immer bei der Continentale BKK','Ja, aber bei verschiedenen Kassen','Es gab Lücken, oder er war privat','Weiß ich nicht'],fol:[{w:['Ja, aber bei verschiedenen Kassen','Es gab Lücken, oder er war privat'],f:[F('was','Welche Kasse, von wann bis wann?','textarea')]},{w:'all',f:[F('besch','Hast du die Bescheinigung bei der Krankenkasse angefordert?','choice',{opts:['Ja','Nein, mache ich noch']})]}]},
+{id:'befreit',sec:'Krankenkasse',z:'R0810 Ziffer 2.4',short:'Von Versicherungspflicht befreit',q:'Wurde Papa jemals von der Pflicht zur Krankenversicherung befreit?',help:'Das ist sehr selten. Fast immer „Nein“.',type:'choice',opts:yn},
+{id:'zuschuss',sec:'Krankenkasse',z:'R0100 Ziffer 11.3',short:'Zuschuss private Krankenversicherung',q:'Möchtet ihr einen Zuschuss zur privaten Krankenversicherung beantragen?',type:'choice',opts:yn,show:a=>a.kvart&&a.kvart.v==='Privat versichert'},
+{id:'notiz',sec:'Zum Schluss',z:'',short:'Noch etwas für Janni',q:'Gibt es noch etwas, das Janni wissen sollte?',help:'Alles, was dir einfällt. Du kannst das Feld auch leer lassen.',type:'fields',f:[F('text','Deine Nachricht','textarea')]}
+];
+let A={},i=-1,ask=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.A||{};i=typeof s.i==='number'?s.i:-1}}catch(e){}
+if(!A.kinder)A.kinder={kids:[{name:'',geb:'',art:'leibliches Kind'}]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,i}))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vis=()=>S.filter(s=>!s.show||s.show(A));
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const get=id=>A[id]||(A[id]={v:null,f:{}});
+const folOn=(s,a)=>(s.fol||[]).filter(g=>g.w==='all'||(g.w==='any'?Array.isArray(a.v)&&a.v.some(x=>x!==s.none):Array.isArray(a.v)?false:g.w.includes(a.v)));
+const answered=(s)=>{const a=A[s.id];if(!a)return false;if(s.type==='kids')return a.kids.some(k=>k.name.trim());if(s.type==='fields')return Object.values(a.f||{}).some(v=>String(v).trim());if(s.type==='multi')return Array.isArray(a.v)&&a.v.length>0;return !!a.v};
+function field(sid,f,a){const v=a.f[f.id]??'';
+ if(f.type==='choice')return `<div><label>${esc(f.label)}</label><div class="mini">${f.opts.map(o=>`<button class="opt" data-sf="${sid}|${f.id}" data-v="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`).join('')}</div></div>`;
+ if(f.type==='textarea')return `<label>${esc(f.label)}<textarea data-in="${sid}|${f.id}">${esc(v)}</textarea></label>`;
+ return `<label>${esc(f.label)}<input data-in="${sid}|${f.id}" value="${esc(v)}" autocomplete="off"></label>`}
+function head(t,n,p){document.getElementById('sec').textContent=t;document.getElementById('cnt').textContent=n;document.getElementById('bar').style.width=p+'%'}
+function render(){const V=vis();if(i>V.length)i=V.length;save();window.scrollTo(0,0);
+ if(i<0){head('Papas Rentenantrag','',0);
+  app.innerHTML=`<h1>Hallo Mama, hier sind die Fragen für Papas Rentenantrag</h1><p>Es sind ${V.length} kurze Fragen. Die meisten beantwortest du mit einem Tipp auf <b>Ja</b> oder <b>Nein</b>.</p><div class="help">Wenn du etwas nicht weißt, tipp auf „Weiß ich nicht“ oder lass die Frage aus. Das ist in Ordnung. Deine Antworten bleiben auf diesem Handy gespeichert, du kannst also jederzeit aufhören und später weitermachen.</div><p>Am Ende schickst du alles mit einem Knopf per WhatsApp an Janni. Er trägt es dann in die Formulare ein.</p><p class="note">Dauer: etwa 10 bis 15 Minuten. Hilfreich: Briefe von der Arbeitsagentur, vom Jobcenter und von der Krankenkasse.</p>`;
+  nav.innerHTML=`<button class="btn go" data-go="1">${Object.keys(A).length>1?'Weitermachen':'Los geht’s'}</button>`;return}
+ if(i>=V.length){head('Fertig','',100);const txt=summary();
+  app.innerHTML=`<h1>Geschafft, danke!</h1><p>Schick jetzt deine Antworten an Janni. Tipp auf den grünen Knopf, dann öffnet sich WhatsApp. Such dort Janni aus und tipp auf Senden.</p><div class="stack"><a class="btn wa" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Per WhatsApp an Janni schicken</a><button class="btn" data-copy>Text kopieren</button><span class="note" id="cp"></span></div>
+  <div class="sum">${V.map((s,k)=>{const r=line(s);return `<div><b>${esc(s.short)}</b><span class="${r?'':'no'}">${esc(r||'noch offen')}</span> <button class="skip" data-jump="${k}">ändern</button></div>`}).join('')}</div>
+  <details><summary class="note">Text zum Kopieren anzeigen</summary><pre>${esc(txt)}</pre></details>
+  <div class="stack"><button class="skip" data-reset>Alle Antworten löschen</button><div id="rs"></div></div>`;
+  nav.innerHTML=`<button class="btn" data-back>Zurück</button>`;return}
+ const s=V[i],a=get(s.id);head(s.sec,`Frage ${i+1} von ${V.length}`,Math.round(i/V.length*100));
+ let h=`<p class="z">${esc(s.z)}</p><p class="q">${esc(s.q)}</p>${s.help?`<p class="help">${esc(s.help)}</p>`:''}`;
+ if(s.type==='choice'||s.type==='multi'){const m=s.type==='multi';h+=`<div class="opts">${s.opts.map(o=>`<button class="opt${m?' m':''}" data-pick="${esc(o)}" aria-pressed="${m?(a.v||[]).includes(o):a.v===o}">${esc(o)}</button>`).join('')}</div>`;
+  const on=folOn(s,a);if(on.length)h+=`<div class="fol">${on.flatMap(g=>g.f).map(f=>field(s.id,f,a)).join('')}</div>`}
+ if(s.type==='fields')h+=`<div class="stack">${s.f.map(f=>field(s.id,f,a)).join('')}</div>`;
+ if(s.type==='kids'){h+=a.kids.map((k,n)=>`<div class="kid"><div class="h">Kind ${n+1}${a.kids.length>1?`<button class="skip" data-delkid="${n}">entfernen</button>`:''}</div><label>Vor- und Nachname<input data-kid="${n}|name" value="${esc(k.name)}"></label><label>Geburtsdatum<input data-kid="${n}|geb" value="${esc(k.geb)}" placeholder="TT.MM.JJJJ" inputmode="numeric"></label><div><label>Was für ein Kind?</label><div class="mini">${['leibliches Kind','Adoptivkind','Stiefkind','Pflegekind'].map(o=>`<button class="opt" data-kidart="${n}" data-v="${o}" aria-pressed="${k.art===o}">${o}</button>`).join('')}</div></div></div>`).join('')+`<button class="btn" data-addkid style="width:100%">+ Noch ein Kind</button>`}
+ h+=`<p><button class="skip" data-go="1">Weiß ich gerade nicht, später</button></p>`;
+ app.innerHTML=h;
+ nav.innerHTML=`<button class="btn" data-back>Zurück</button><button class="btn go" data-go="1">${i===V.length-1?'Fertig':'Weiter'}</button>`}
+function line(s){const a=A[s.id];if(!a||!answered(s))return '';
+ if(s.type==='kids')return a.kids.filter(k=>k.name.trim()).map(k=>`${k.name}${k.geb?', geb. '+k.geb:''}${k.art?', '+k.art:''}`).join('; ');
+ const parts=[];if(s.type!=='fields')parts.push(Array.isArray(a.v)?a.v.join(', '):a.v);
+ const fs=s.type==='fields'?s.f:folOn(s,a).flatMap(g=>g.f);
+ for(const f of fs){const v=String(a.f[f.id]??'').trim();if(v)parts.push((s.type==='fields'&&fs.length===1)?v:`${f.label}: ${v}`)}
+ return parts.join(' | ')}
+function summary(){return 'Papas Rentenantrag – Antworten von Mama\n\n'+vis().map(s=>`[${s.z||'Notiz'}] ${s.short}: ${line(s)||'noch offen'}`).join('\n')}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const V=vis();
+ if(t.dataset.go){i++;render();return}
+ if('back' in t.dataset){i=Math.max(-1,i-1);render();return}
+ if(t.dataset.jump){i=+t.dataset.jump;render();return}
+ if(t.dataset.pick!==undefined){const s=V[i],a=get(s.id),o=t.dataset.pick;
+  if(s.type==='multi'){let v=Array.isArray(a.v)?a.v:[];if(o===s.none)v=v.includes(o)?[]:[o];else{v=v.filter(x=>x!==s.none);v=v.includes(o)?v.filter(x=>x!==o):[...v,o]}a.v=v}else a.v=o;render();return}
+ if(t.dataset.sf){const[sid,fid]=t.dataset.sf.split('|');get(sid).f[fid]=t.dataset.v;save();t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(t.dataset.kidart){A.kinder.kids[+t.dataset.kidart].art=t.dataset.v;save();t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if('addkid' in t.dataset){A.kinder.kids.push({name:'',geb:'',art:'leibliches Kind'});render();return}
+ if(t.dataset.delkid){A.kinder.kids.splice(+t.dataset.delkid,1);render();return}
+ if('copy' in t.dataset){const out=document.getElementById('cp');navigator.clipboard.writeText(summary()).then(()=>out.textContent='Kopiert. Jetzt in WhatsApp einfügen.',()=>out.textContent='Kopieren ging nicht. Öffne unten „Text zum Kopieren anzeigen“.');return}
+ if('reset' in t.dataset){document.getElementById('rs').innerHTML='<div class="dlg"><p>Wirklich alle Antworten löschen?</p><div class="mini"><button class="opt" data-reset2>Ja, löschen</button><button class="opt" data-keep>Nein</button></div></div>';return}
+ if('reset2' in t.dataset){A={};i=-1;A.kinder={kids:[{name:'',geb:'',art:'leibliches Kind'}]};render();return}
+ if('keep' in t.dataset){document.getElementById('rs').innerHTML='';return}
+});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.in){const[sid,fid]=t.dataset.in.split('|');get(sid).f[fid]=t.value;save()}
+ if(t.dataset.kid){const[n,k]=t.dataset.kid.split('|');A.kinder.kids[+n][k]=t.value;save()}});
+render();
+}
+</script>
+</body>
+</html>
